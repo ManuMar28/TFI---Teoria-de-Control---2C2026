@@ -6,17 +6,18 @@ Alumno: Manuel Martínez (209.074-0)
 
 Este programa simula el sistema de control de lazo cerrado que regula la temperatura de la cámara de cría de la colmena inteligente BeeSense. El controlador mueve con un servomotor la compuerta de la piquera para mantener la colmena en **35 °C ± 0,5 °C**, usando una ley de control **PD por umbrales**. La simulación ejecuta 300 ciclos de scan (1 ciclo = 15 s, 75 minutos en total). Incluye un arranque en frío y dos perturbaciones: una ola de calor y un frente frío.
 
-![Resultado de la simulación](img/beesense_simulacion.png)
-
 ---
 
 ## Link al código
 
-**Repositorio:** https://github.com/USUARIO/beesense-control-termico
+| | |
+|---|---|
+| **Repositorio** | https://github.com/ManuMar28/TFI---Teoria-de-Control---2C2026 |
+| **Archivo de código** | [`k4572_link_tfi_+_readme_martínez_m_2026_ii.py`](https://github.com/ManuMar28/TFI---Teoria-de-Control---2C2026/blob/main/k4572_link_tfi_%2B_readme_mart%C3%ADnez_m_2026_ii.py) |
+| **Descarga directa (texto plano)** | https://raw.githubusercontent.com/ManuMar28/TFI---Teoria-de-Control---2C2026/main/k4572_link_tfi_%2B_readme_mart%C3%ADnez_m_2026_ii.py |
+| **Descarga del repositorio completo (ZIP)** | https://github.com/ManuMar28/TFI---Teoria-de-Control---2C2026/archive/refs/heads/main.zip |
 
-**Archivo principal:** [`tp_tdc_v2.py`](tp_tdc_v2.py)
-
-El repositorio es **público**, así que se puede ver, descargar y ejecutar sin cuenta de GitHub y sin pedir permisos.
+El repositorio es **público**: el código se puede ver, descargar y ejecutar sin cuenta de GitHub y sin pedir permisos.
 
 ---
 
@@ -25,49 +26,51 @@ El repositorio es **público**, así que se puede ver, descargar y ejecutar sin 
 | Recurso | Versión | Para qué se usa |
 |---|---|---|
 | Python | 3.9 o superior (probado con 3.13) | Lenguaje del programa |
-| NumPy | 1.21 o superior (probado con 2.5) | Cálculo numérico y vectores de señales |
-| Matplotlib | 3.5 o superior (probado con 3.11) | Gráficos de la respuesta dinámica |
+| NumPy | 1.21 o superior | Cálculo numérico y vectores de señales |
+| Matplotlib | 3.5 o superior | Gráficos de la respuesta dinámica |
 
 - **Hardware:** cualquier PC. La simulación tarda menos de un segundo.
 - **Sistema operativo:** Windows, macOS o Linux.
-- **Alternativa sin instalar nada:** un navegador y una cuenta de Google, para correrlo en Google Colab (opción A).
+- **Alternativa sin instalar nada:** un navegador y una cuenta de Google, para correrlo en Google Colab (opción A). Colab ya trae Python, NumPy y Matplotlib.
 
 ---
 
 ## Instrucciones de acceso y ejecución
 
-### Opción A – Google Colab (sin instalar nada)
+### Opción A – Google Colab (recomendada, sin instalar nada)
 
-1. Entrar a https://colab.research.google.com y crear un **cuaderno nuevo**.
+1. Entrar a https://colab.research.google.com y crear un **cuaderno nuevo** (*Archivo → Nuevo cuaderno*).
 2. Pegar esto en una celda y ejecutarla con **Shift + Enter**:
 
    ```python
-   !wget -q https://raw.githubusercontent.com/USUARIO/beesense-control-termico/main/tp_tdc_v2.py
-   %run tp_tdc_v2.py
+   !wget -q -O simulacion.py "https://raw.githubusercontent.com/ManuMar28/TFI---Teoria-de-Control---2C2026/main/k4572_link_tfi_%2B_readme_mart%C3%ADnez_m_2026_ii.py"
+   %run simulacion.py
    ```
 
-3. Debajo de la celda aparecen el tablero de control, las métricas y el gráfico.
+3. Debajo de la celda aparecen el tablero de control, las métricas de desempeño y el gráfico.
+
+> El primer comando descarga el código desde GitHub y lo guarda como `simulacion.py`, para no tener que escribir el nombre original, que tiene caracteres especiales. El segundo lo ejecuta.
 
 ### Opción B – En la computadora, con Git
 
 ```bash
-git clone https://github.com/USUARIO/beesense-control-termico.git
-cd beesense-control-termico
-pip install -r requirements.txt
-python tp_tdc_v2.py
+git clone https://github.com/ManuMar28/TFI---Teoria-de-Control---2C2026.git
+cd TFI---Teoria-de-Control---2C2026
+pip install numpy matplotlib
+python "k4572_link_tfi_+_readme_martínez_m_2026_ii.py"
 ```
 
 ### Opción C – En la computadora, sin Git
 
-1. En la página del repositorio, hacer clic en **Code → Download ZIP** y descomprimir el archivo.
+1. Descargar el repositorio como ZIP desde https://github.com/ManuMar28/TFI---Teoria-de-Control---2C2026/archive/refs/heads/main.zip (o, en la página del repositorio, **Code → Download ZIP**) y descomprimirlo.
 2. Abrir una terminal en esa carpeta y ejecutar:
 
    ```bash
-   pip install -r requirements.txt
-   python tp_tdc_v2.py
+   pip install numpy matplotlib
+   python "k4572_link_tfi_+_readme_martínez_m_2026_ii.py"
    ```
 
-> En algunos sistemas los comandos son `pip3` y `python3`.
+> En algunos sistemas los comandos son `pip3` y `python3`. Las comillas alrededor del nombre del archivo son necesarias porque el nombre contiene `+` y una tilde.
 
 ---
 
@@ -121,12 +124,9 @@ Están al principio del archivo:
 ## Contenido del repositorio
 
 ```
-beesense-control-termico/
-├── README.md                  ← este archivo
-├── tp_tdc_v2.py               ← programa de simulación
-├── requirements.txt           ← bibliotecas necesarias
-└── img/
-    └── beesense_simulacion.png  ← gráfico de resultados
+TFI---Teoria-de-Control---2C2026/
+├── README.md                                   ← este archivo
+└── k4572_link_tfi_+_readme_martínez_m_2026_ii.py  ← programa de simulación
 ```
 
 ---
